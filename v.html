@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For Ashu ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      color: #fff;
+      overflow-x: hidden;
+    }
+    .page {
+      min-height: 100vh;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      animation: fadeIn 1.2s ease;
+    }
+    .page.active { display: flex; }
+
+    h1 {
+      font-size: 2.4rem;
+      margin-bottom: 20px;
+      animation: pop 1.5s infinite alternate;
+    }
+
+    p {
+      max-width: 900px;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      margin: 20px auto;
+    }
+
+    button {
+      background: #ff4f8b;
+      border: none;
+      color: #fff;
+      padding: 14px 32px;
+      border-radius: 40px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin: 10px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      transition: transform 0.3s, background 0.3s;
+    }
+    button:hover { transform: scale(1.1); background: #ff2f73; }
+
+    .hearts span {
+      position: absolute;
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.7;
+    }
+
+    .rose {
+      font-size: 80px;
+      animation: roseMove 2s infinite alternate;
+    }
+
+    .boy-girl {
+      font-size: 60px;
+      animation: giveRose 3s ease forwards;
+    }
+
+    @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+    @keyframes pop { from {transform: scale(1);} to {transform: scale(1.1);} }
+    @keyframes floatUp {
+      from { transform: translateY(0); }
+      to { transform: translateY(-120vh); }
+    }
+    @keyframes roseMove {
+      from { transform: translateY(0); }
+      to { transform: translateY(-20px); }
+    }
+    @keyframes giveRose {
+      from { transform: scale(0.5); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    #fireworks {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .ashu-photo {
+      margin: 20px 0;
+      animation: glow 2.5s infinite alternate;
+    }
+
+    .ashu-photo img {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid #fff;
+      box-shadow: 0 0 30px #ff69b4, 0 0 60px #ffb6c1;
+    }
+
+    @keyframes glow {
+      from { transform: scale(1); filter: brightness(1); }
+      to { transform: scale(1.05); filter: brightness(1.3); }
+    }
+      to { transform: scale(1); opacity: 1; }
+    
+  </style>
+</head>
+<body>
+
+<!-- Floating hearts -->
+<div class="hearts">
+  <span style="left:10%">❤️</span>
+  <span style="left:30%">💖</span>
+  <span style="left:50%">💕</span>
+  <span style="left:70%">💘</span>
+  <span style="left:90%">❤️</span>
+</div>
+
+<!-- Page 1 -->
+<div class="page active" id="page1">
+  <h1>WELCOME DEAR ASHU TO THE VALENTINE'S WEEK 💖</h1>
+  <p>You are the most beautiful chapter of my life, and this week is all about celebrating you, your smile, and the love you bring into my world.</p>
+  <button onclick="goTo(2)">NEXT</button>
+</div>
+
+<!-- Page 2 -->
+<div class="page" id="page2">
+  <h1>HAPPY ROSE DAY 🌹</h1>
+  <div class="rose">🌹</div>
+  <p>This rose is a symbol of my feelings for you. Will you accept it?</p>
+  <div>
+    <button onclick="rejectRose()">Reject ❌</button>
+    <button onclick="acceptRose()">Accept ❤️</button>
+  </div>
+  <p id="rejectText"></p>
+</div>
+
+<!-- Page 3 -->
+<div class="page" id="page3">
+  <h1>🌹 You Accepted My Rose 🌹</h1>
+  <div class="boy-girl">🧑‍🦱➡️🌹➡️👩</div>
+  <p>Seeing you accept my rose feels like winning the most beautiful moment of my life.</p>
+  <button onclick="goTo(4)">NEXT</button>
+</div>
+
+<!-- Page 4 -->
+<div class="page" id="page4">
+  <canvas id="fireworks"></canvas>
+  <h1>HAPPY PROMISE DAY 🤝💞</h1>
+  <div class="ashu-photo">
+    <img src="ashu.jpg" alt="Ashu" />
+  </div>
+  <p>
+    Ashu, today I want to make a promise straight from my heart. I promise to stand by you not just in happy moments but also when life feels heavy. I promise to support your dreams, respect your feelings, and love you with honesty and loyalty for a lifetime. I promise to make you smile on your bad days, to tease you sometimes just to hear your laugh, and to fill our moments with fun and warmth. No matter how life changes, my care, effort, and love for you will never fade. You have changed my life in the most beautiful way, and I promise to always choose you, every single day.
+  </p>
+</div>
+
+<script>
+  function goTo(n) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page' + n).classList.add('active');
+  }
+
+  function rejectRose() {
+    document.getElementById('rejectText').innerText = 'Try again 😄 You cannot reject my rose 💕';
+  }
+
+  function acceptRose() {
+    goTo(3);
+  }
+  // Fireworks animation for Promise Day
+  const canvas = document.getElementById('fireworks');
+  const ctx = canvas.getContext('2d');
+  let fireworks = [];
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+
+  function createFirework() {
+    const x = Math.random() * canvas.width;
+    const y = Math.random() * canvas.height / 2;
+    const colors = ['#ff4f8b', '#ffd1dc', '#fff', '#ff99cc'];
+    for (let i = 0; i < 30; i++) {
+      fireworks.push({
+        x, y,
+        dx: (Math.random() - 0.5) * 4,
+        dy: (Math.random() - 0.5) * 4,
+        life: 60,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      });
+    }
+  }
+
+  function animateFireworks() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    fireworks.forEach((p, i) => {
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+      ctx.fill();
+      p.x += p.dx;
+      p.y += p.dy;
+      p.life--;
+      if (p.life <= 0) fireworks.splice(i, 1);
+    });
+    requestAnimationFrame(animateFireworks);
+  }
+
+  setInterval(() => {
+    if (document.getElementById('page4').classList.contains('active')) {
+      createFirework();
+    }
+  }, 800);
+
+  animateFireworks();
+</script>
+
+</body>
+</html>
